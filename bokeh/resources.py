@@ -208,16 +208,6 @@ class Resources(object):
             raise ValueError("Unknown log level '%s', valid levels are: %s", str(valid_levels))
         self._log_level = level
 
-
-    @property
-    def js_raw(self):
-        if six.callable(self._js_raw):
-            self._js_raw = self._js_raw()
-        if self.dev:
-            return self._js_raw
-        else:
-            return self._js_raw + ['Bokeh.set_log_level("%s");' % self.log_level]
-
     @property
     def css_raw(self):
         if six.callable(self._css_raw):
