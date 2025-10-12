@@ -67,9 +67,17 @@ def _inline(paths):
     return strings
 
 def _file_paths(files, minified):
-    if minified:
-        files = [ root + ".min" + ext for (root, ext) in map(splitext, files) ]
-    return [ _static_path(file) for file in files ]
+    """TODO: Implement this function"""
+    paths = []
+    for file_path in files:
+        if minified:
+            # Insert .min before the file extension
+            root, ext = splitext(file_path)
+            minified_path = root + ".min" + ext
+            paths.append(_static_path(minified_path))
+        else:
+            paths.append(_static_path(file_path))
+    return paths
 
 
 class Resources(object):
