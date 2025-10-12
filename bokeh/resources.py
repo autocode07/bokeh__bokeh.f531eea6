@@ -72,7 +72,7 @@ def _file_paths(files, minified):
     return [ _static_path(file) for file in files ]
 
 
-class Resources(object):
+class Resources():
     ''' The Resources class encapsulates information relating to loading or
     embedding BokehJS code and CSS.
 
