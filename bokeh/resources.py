@@ -195,10 +195,6 @@ class Resources(object):
             require = 'require.config({ baseUrl: "%s" });' % base_url
             self._js_raw.append(require)
 
-    @property
-    def log_level(self):
-        return self._log_level
-
     @log_level.setter
     def log_level(self, level):
         valid_levels = [
@@ -219,40 +215,15 @@ class Resources(object):
             return self._js_raw + ['Bokeh.set_log_level("%s");' % self.log_level]
 
     @property
-    def css_raw(self):
-        if six.callable(self._css_raw):
-            self._css_raw = self._css_raw()
-        return self._css_raw
-
-    @property
     def root_url(self):
         if self._root_url:
             return self._root_url
         else:
             return self._default_root_url
 
-    def _js_paths(self, minified=True, dev=False):
-        files = self._default_js_files_dev if self.dev else self._default_js_files
-        return _file_paths(files, False if dev else minified)
-
     def _css_paths(self, minified=True, dev=False):
         files = self._default_css_files_dev if self.dev else self._default_css_files
         return _file_paths(files, False if dev else minified)
-
-    @property
-    def js_wrapper(self):
-
-        def pad(text, n=4):
-            return "\n".join([ " "*n + line for line in text.split("\n") ])
-
-        wrapper = lambda code: 'Bokeh.$(function() {\n%s\n});' % pad(code)
-
-        if self.dev:
-            js_wrapper = lambda code: 'require(["jquery", "main"], function($, Bokeh) {\nBokeh.set_log_level("%s");\n%s\n});' % (self.log_level, pad(wrapper(code)))
-        else:
-            js_wrapper = wrapper
-
-        return js_wrapper
 
     def _autoload_path(self, elementid):
         return self.root_url + "bokeh/autoload.js/%s" % elementid
