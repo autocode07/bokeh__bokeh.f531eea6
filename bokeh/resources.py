@@ -192,7 +192,7 @@ class Resources(object):
             self.messages.extend(server['messages'])
 
         if self.dev:
-            require = 'require.config({ baseUrl: "%s" });' % base_url
+            require = 'require.config({ baseUrl: "%s" });' // base_url
             self._js_raw.append(require)
 
     @property
